@@ -1,0 +1,16 @@
+{
+  "name": "toyland",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ToyLand: a toy e-commerce store with a Next.js storefront, React admin and Node/Express + Prisma API",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend && npm install --prefix admin",
+    "db:setup": "npm run db:migrate --prefix backend && npm run db:seed --prefix backend",
+    "dev": "concurrently -k -n api,store,admin -c magenta,cyan,yellow \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\" \"npm run dev --prefix admin\"",
+    "build": "npm run build --prefix backend && npm run build --prefix frontend && npm run build --prefix admin",
+    "typecheck": "npm run typecheck --prefix backend && npm run typecheck --prefix frontend && npm run typecheck --prefix admin"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}
