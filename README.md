@@ -4,9 +4,9 @@ A full-stack toy shop written in TypeScript.
 
 | Folder | What it is | Tech | URL |
 |---|---|---|---|
-| `backend/` | REST API, auth, orders, uploads | Node.js, Express 5, Prisma 6, PostgreSQL, Zod, JWT | http://localhost:4000 |
-| `frontend/` | Customer storefront | Next.js 16 (App Router), React 19 | http://localhost:3000 |
-| `admin/` | Store admin dashboard | React 19, Vite 7, React Router 7 | http://localhost:5174 |
+| `backend/` | REST API, auth, orders, uploads | Node.js, Express 5, Prisma 6, PostgreSQL, Zod, JWT | http://localhost:5000 |
+| `frontend/` | Customer storefront | Next.js 16 (App Router), React 19 | http://localhost:4000 |
+| `admin/` | Store admin dashboard | React 19, Vite 7, React Router 7 | http://localhost:3000 |
 
 ## Features
 
@@ -49,7 +49,36 @@ A full-stack toy shop written in TypeScript.
    npm run dev
    ```
 
-   Then open the storefront at http://localhost:3000 and the admin at http://localhost:5174.
+   Then open the storefront at http://localhost:4000, the admin at http://localhost:3000 and the API at http://localhost:5000/api/health.
+
+   The ports are fixed: admin **3000**, storefront **4000**, API **5000**. If one of them is already taken, that app stops with an error instead of moving to another port. Close whatever is using the port and start again.
+
+5. **Run the built (live) version:**
+
+   ```bash
+   npm run build
+   npm run start
+   ```
+
+   This uses the same ports: admin 3000, storefront 4000, API 5000.
+
+6. **Or run it live in the background with PM2** (set up in [`ecosystem.config.js`](ecosystem.config.js)):
+
+   ```bash
+   npm run live
+   ```
+
+   This applies any new database migrations, builds all three apps and starts them with PM2 on the same ports. They keep running after you close the terminal. Stop `npm run dev` first, because it uses the same ports.
+
+   | Command | What it does |
+   |---|---|
+   | `npm run live` | Build everything and start (or restart) all three |
+   | `npm run live:status` | Show which apps are running |
+   | `npm run live:logs` | Follow the logs (Ctrl+C stops watching, the apps keep running) |
+   | `npm run live:restart` | Restart all three |
+   | `npm run live:stop` | Stop all three and free the ports |
+
+   If a port is taken, that app shows as `errored` in `live:status` and never moves to another port. Free the port, then run `npm run live` again.
 
 ### Demo logins (created by the seed)
 

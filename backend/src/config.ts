@@ -10,11 +10,11 @@ function required(name: string): string {
 }
 
 export const config = {
-  port: Number(process.env.PORT ?? 4000),
+  port: Number(process.env.PORT ?? 5000),
   isProduction: process.env.NODE_ENV === "production",
   jwtSecret: required("JWT_SECRET"),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? "7d",
-  corsOrigins: (process.env.CORS_ORIGINS ?? "http://localhost:3000,http://localhost:5174")
+  corsOrigins: (process.env.CORS_ORIGINS ?? "http://localhost:4000,http://localhost:3000")
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean),

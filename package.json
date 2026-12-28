@@ -8,9 +8,21 @@
     "db:setup": "npm run db:migrate --prefix backend && npm run db:seed --prefix backend",
     "dev": "concurrently -k -n api,store,admin -c magenta,cyan,yellow \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\" \"npm run dev --prefix admin\"",
     "build": "npm run build --prefix backend && npm run build --prefix frontend && npm run build --prefix admin",
-    "typecheck": "npm run typecheck --prefix backend && npm run typecheck --prefix frontend && npm run typecheck --prefix admin"
+    "start": "concurrently -k -n api,store,admin -c magenta,cyan,yellow \"npm run start --prefix backend\" \"npm run start --prefix frontend\" \"npm run preview --prefix admin\"",
+    "typecheck": "npm run typecheck --prefix backend && npm run typecheck --prefix frontend && npm run typecheck --prefix admin",
+    "live": "npm run db:deploy --prefix backend && npm run build && pm2 startOrRestart ecosystem.config.js",
+    "live:status": "pm2 status",
+    "live:logs": "pm2 logs",
+    "live:restart": "pm2 restart ecosystem.config.js",
+    "live:stop": "pm2 delete ecosystem.config.js"
   },
   "devDependencies": {
-    "concurrently": "^9.2.0"
+    "concurrently": "^9.2.0",
+    "pm2": "^7.1.4"
+  },
+  "overrides": {
+    "pm2": {
+      "semver": "^7.8.6"
+    }
   }
 }

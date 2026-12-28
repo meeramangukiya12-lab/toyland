@@ -1,6 +1,6 @@
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
 export const SERVER_API_URL = process.env.API_URL ?? API_URL;
-export const ADMIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL ?? "http://localhost:5174";
+export const ADMIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL ?? "http://localhost:3000";
 
 export const STORE_NAME = "ToyLand";
 export const FREE_SHIPPING_CENTS = 5000;
